@@ -6,9 +6,9 @@ import com.product.crud.entity.Product;
 import com.product.crud.exception.AlreadyExistsException;
 import com.product.crud.exception.NotFoundException;
 import com.product.crud.repository.ProductRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Objects;
@@ -41,6 +41,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ProductRequestDto getDetailsById(Integer productId) {
         Product product =findById(productId);
      return new ProductRequestDto(product.getId(),
@@ -53,11 +54,13 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<ProductListDto> getProductList() {
         return productRepository.getProductList();
     }
 
     @Override
+    @Transactional
     public void update(Integer productId, ProductRequestDto productRequestDto) {
         Product product = findById(productId);
         if(!Objects.equals(productRequestDto.SKU(), product.getSKU())){
@@ -75,6 +78,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public void deleteProduct(Integer productId) {
         var product = findById(productId);
         product.setActive(false);
