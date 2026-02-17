@@ -39,5 +39,5 @@ public class Product {
     private Status status;
 
     @Column(name = "is_active",columnDefinition = "boolean default true",insertable = false)
-    private boolean isActive = true;
+    private boolean isActive;
 }

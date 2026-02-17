@@ -2,6 +2,8 @@ package com.product.crud.repository;
 
 import com.product.crud.dto.ProductListDto;
 import com.product.crud.entity.Product;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -22,5 +24,8 @@ public interface ProductRepository extends JpaRepository<Product,Integer> {
     p.status
     ) FROM Product p WHERE p.isActive =true
 """)
-    List<ProductListDto> getProductList();
+    Page<ProductListDto> getProductList(Pageable pageable);
+
+    Optional<Product> findByIdAndIsActiveTrue(Integer id);
+
 }
